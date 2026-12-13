@@ -32,6 +32,7 @@ Everything runs on your device. Files are never uploaded anywhere.
   - [Find text](#find-text)
   - [Read comfortably](#read-comfortably)
   - [Annotate](#annotate)
+  - [Edit text and pictures](#edit-text-and-pictures)
   - [Organise pages](#organise-pages)
   - [Merge PDFs](#merge-pdfs)
   - [Convert and optimise](#convert-and-optimise)
@@ -49,6 +50,7 @@ Everything runs on your device. Files are never uploaded anywhere.
 | --- | --- |
 | **Reading** | Tabs, thumbnails and outline, find with highlights, zoom from 10% to 2500%, four page layouts, presentation mode, light and dark themes, night pages |
 | **Annotate** | Highlight text, add text, draw freehand, place images, in any colour, saved into the PDF |
+| **Edit** | Change the words of any line, delete a line, replace or delete pictures, right in the PDF |
 | **Pages** | Reorder, rotate, delete, insert blank pages or pages from other PDFs, extract, split, merge |
 | **Convert & optimise** | Compress, watermark, page numbers, header and footer, save pages as pictures, add or remove a password |
 | **Scans** | Text recognition (OCR) makes scanned pages searchable and copyable, offline |
@@ -212,6 +214,19 @@ Scanned documents have no text to find until you [make them searchable](#make-sc
 4. **Undo** (<kbd>Ctrl</kbd> + <kbd>Z</kbd>), **Redo** (<kbd>Ctrl</kbd> + <kbd>Y</kbd>), or **Delete** the selected annotation with the bin.
 5. Click **×** (or press <kbd>E</kbd> or <kbd>Esc</kbd>) when you're done.
 6. Annotations become part of the PDF when you **Save a copy** (<kbd>Ctrl</kbd> + <kbd>S</kbd>). OpenToolPDF warns you before closing a document with unsaved annotations.
+
+### Edit text and pictures
+
+Change what a PDF says, not just add notes on top of it.
+
+1. Click the text cursor button at the top, or choose **More → Edit text & pictures**. The pages open in the editor.
+2. **Change a line**: click a line of text, type the new words and press <kbd>Enter</kbd> (or click **Done**). <kbd>Esc</kbd> cancels. **Delete line** removes the line.
+3. **Replace a picture**: click it, then **Replace…** and choose a PNG, JPEG, WebP, GIF or BMP. The new picture fits inside the old one's box and keeps its shape.
+4. **Delete a picture**: click it, then **Delete** (or press <kbd>Delete</kbd>).
+5. **Restore** puts back an original line or picture, and **Undo** (<kbd>Ctrl</kbd> + <kbd>Z</kbd>) steps back through your changes.
+6. Click **Apply changes**, then **Save a copy** (<kbd>Ctrl</kbd> + <kbd>S</kbd>) to keep them.
+
+The old words are taken out of the page, so they no longer show up in searches or when text is copied. New words use the closest standard font (Helvetica, Times or Courier) in the original size, weight and colour. Letters, numbers and common symbols of Western European languages are supported. Text and pictures inside reusable page templates (form XObjects) can't be edited yet; when a line's words can't be taken out, it is covered with the page colour instead.
 
 ### Organise pages
 
@@ -458,6 +473,7 @@ so adding a platform means implementing one small interface.
 - [x] Scanned PDFs made searchable with offline text recognition (OCR)
 - [x] Polish: pinch to zoom on phones, keyboard-friendly dialogs, automatic tests
 - [x] 1.0: stable release, with apps for Windows, macOS and Linux
+- [x] Edit text and pictures in a PDF
 - [ ] Later: form filling and signatures, editable text from scans, Android app
 
 ## Hosting the web app

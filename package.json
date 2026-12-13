@@ -2,7 +2,7 @@
   "name": "opentoolpdf",
   "productName": "OpenToolPDF",
   "desktopName": "opentoolpdf.desktop",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "A fast, modern, open source PDF viewer for the web, Windows, macOS and Linux.",
   "license": "MIT",
   "author": "OpenToolPDF contributors",
