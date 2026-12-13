@@ -5,7 +5,7 @@
  */
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { OpenedFile } from '../platform';
-import type { PDFDict, PDFRawStream as RawStream, PDFRef } from '@cantoo/pdf-lib';
+import type { PDFDict, PDFDocument, PDFRawStream as RawStream, PDFRef } from '@cantoo/pdf-lib';
 import { lib, loadPdf, type Source } from './organize';
 
 const PT_PER_IN = 72;
@@ -79,20 +79,24 @@ async function normalise(data: Uint8Array, asJpeg: boolean): Promise<Uint8Array>
   return canvasBlob(c, asJpeg ? 'image/jpeg' : 'image/png', 0.92);
 }
 
+/** Adds a picture (PNG, JPEG, or anything the browser can read) to a PDF. */
+export async function embedPicture(doc: PDFDocument, data: Uint8Array, label = 'The picture') {
+  try {
+    if (isJpeg(data) && jpegOrientation(data) === 1) return await doc.embedJpg(data);
+    if (isPng(data)) return await doc.embedPng(data);
+    if (isJpeg(data)) return await doc.embedJpg(await normalise(data, true));
+    return await doc.embedPng(await normalise(data, false));
+  } catch {
+    throw new Error(`${label} could not be read as a picture.`);
+  }
+}
+
 /** One page per picture, in the order given. */
 export async function imagesToPdf(images: OpenedFile[], opts: ImagesToPdfOptions): Promise<Uint8Array> {
   const { PDFDocument } = await lib();
   const out = await PDFDocument.create();
   for (const img of images) {
-    let embedded;
-    try {
-      if (isJpeg(img.data) && jpegOrientation(img.data) === 1) embedded = await out.embedJpg(img.data);
-      else if (isPng(img.data)) embedded = await out.embedPng(img.data);
-      else if (isJpeg(img.data)) embedded = await out.embedJpg(await normalise(img.data, true));
-      else embedded = await out.embedPng(await normalise(img.data, false));
-    } catch {
-      throw new Error(`"${img.name}" could not be read as a picture.`);
-    }
+    const embedded = await embedPicture(out, img.data, `"${img.name}"`);
     const { width: iw, height: ih } = embedded;
     const landscape = iw > ih;
     let pw: number, ph: number;

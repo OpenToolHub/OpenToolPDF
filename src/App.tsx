@@ -15,6 +15,7 @@ import { DocumentView, type TabReport } from './components/DocumentView';
 import { TabBar } from './components/TabBar';
 import { AnnotateBar } from './components/AnnotateBar';
 import { Organizer } from './components/Organizer';
+import { Editor } from './components/Editor';
 import { ImagesToPdfDialog, ToolsDialog, type ToolId } from './components/Convert';
 import { EmptyState, PasswordDialog, SearchBar, ShortcutsDialog, Toast } from './components/Panels';
 
@@ -81,6 +82,7 @@ export default function App() {
   const [organizer, setOrganizer] = useState<OrganizerJob | null>(null);
   const [tools, setTools] = useState<ToolId | null>(null);
   const [pictures, setPictures] = useState<OpenedFile[] | null>(null);
+  const [editing, setEditing] = useState<(OpenedFile & { password?: string }) | null>(null);
   const activeFile = tabs.find((t) => t.id === activeId)?.file;
 
   useEffect(() => {
@@ -291,6 +293,28 @@ export default function App() {
     },
     [activeId, state.page, state.scaleValue],
   );
+  // Edit text and pictures: works on a copy, which replaces the open document until saved.
+  const editContent = useCallback(async () => {
+    if (!state.doc) return;
+    try {
+      const data = await api.fileBytes();
+      if (!data) return;
+      if (annotating) api.setTool(0);
+      setAnnotating(false);
+      setSearch(false);
+      setEditing({ name: state.fileName, data, password: api.password() });
+    } catch (e) {
+      setNotice(`Could not prepare the document: ${(e as Error).message}`);
+    }
+  }, [state.doc, state.fileName, api, annotating]);
+  const applyEdit = useCallback(
+    (bytes: Uint8Array, message: string) => {
+      setEditing(null);
+      applyTool(bytes, message);
+    },
+    [applyTool],
+  );
+
   // Suggest text recognition when a document looks like a scan.
   const [scanDoc, setScanDoc] = useState<PDFDocumentProxy | null>(null);
   const dismissedScans = useRef(new WeakSet<PDFDocumentProxy>());
@@ -399,7 +423,7 @@ export default function App() {
   useEffect(() => {
     const desktop = platform.kind === 'desktop';
     const onKey = (e: KeyboardEvent) => {
-      if (organizer || tools || pictures) return; // these windows handle their own keys
+      if (organizer || tools || pictures || editing) return; // these windows handle their own keys
       const mod = e.ctrlKey || e.metaKey;
       const typing = (e.target as Element | null)?.closest?.('input, textarea, [contenteditable]');
       const k = e.key.toLowerCase();
@@ -442,7 +466,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [has, api, openPicker, save, print, state.pages, state.hasSelection, activeId, cycleTab, closeDoc, presenting, present, stopPresenting, annotating, toggleAnnotate, organizer, tools, pictures]);
+  }, [has, api, openPicker, save, print, state.pages, state.hasSelection, activeId, cycleTab, closeDoc, presenting, present, stopPresenting, annotating, toggleAnnotate, organizer, tools, pictures, editing]);
 
   // '?' should also work on the welcome screen.
   useEffect(() => {
@@ -488,6 +512,7 @@ export default function App() {
         onOrganize={organize}
         onMerge={merge}
         onTools={openTools}
+        onEdit={editContent}
         onPictures={picturesToPdf}
       />
       {tabs.length > 0 && (
@@ -597,6 +622,7 @@ export default function App() {
           onClose={() => setTools(null)}
         />
       )}
+      {editing && <Editor key={activeId} file={editing} onApply={applyEdit} onClose={() => setEditing(null)} />}
       {pictures && <ImagesToPdfDialog images={pictures} onCreate={createFromPictures} onClose={() => setPictures(null)} />}
       {shortcuts && <ShortcutsDialog onClose={() => setShortcuts(false)} />}
       {properties && state.doc && (

@@ -27,6 +27,7 @@ import {
   Combine,
   Wand2,
   Images,
+  TextCursorInput,
 } from 'lucide-react';
 import type { Layout, ViewerApi, ViewerState } from '../pdf/useViewer';
 import type { RecentFile } from '../lib/library';
@@ -61,6 +62,7 @@ interface Props {
   onOrganize(): void;
   onMerge(): void;
   onTools(): void;
+  onEdit(): void;
   onPictures(): void;
 }
 
@@ -182,6 +184,9 @@ export function Toolbar(p: Props) {
             <IconBtn label="Annotate (E)" onClick={p.onAnnotate} active={p.annotating}>
               <PenLine size={18} />
             </IconBtn>
+            <IconBtn label="Edit text & pictures" onClick={p.onEdit}>
+              <TextCursorInput size={18} />
+            </IconBtn>
             <IconBtn label="Rotate (R)" onClick={() => api.rotate(90)} className="hide-sm">
               <RotateCw size={18} />
             </IconBtn>
@@ -218,6 +223,9 @@ export function Toolbar(p: Props) {
                   </MenuItem>
                   <MenuItem icon={<PenLine size={16} />} hint="E" onClick={() => (close(), p.onAnnotate())} checked={p.annotating}>
                     Annotate
+                  </MenuItem>
+                  <MenuItem icon={<TextCursorInput size={16} />} onClick={() => (close(), p.onEdit())}>
+                    Edit text &amp; pictures
                   </MenuItem>
                   <MenuItem icon={<LayoutGrid size={16} />} onClick={() => (close(), p.onOrganize())}>
                     Organise pages
