@@ -2,7 +2,7 @@
   "name": "opentoolpdf",
   "productName": "OpenToolPDF",
   "desktopName": "opentoolpdf.desktop",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A fast, modern, open source PDF viewer for the web, Windows, macOS and Linux.",
   "license": "MIT",
   "author": "OpenToolPDF contributors",
@@ -47,7 +47,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "bhavkushwaha",
+        "owner": "OpenToolHub",
         "repo": "OpenToolPDF",
         "releaseType": "release",
         "vPrefixedTagName": false
@@ -160,5 +160,5 @@
     "vite": "^8.4.1",
     "wait-on": "^9.5.1"
   },
-  "homepage": "https://github.com/bhavkushwaha/OpenToolPDF"
+  "homepage": "https://github.com/OpenToolHub/OpenToolPDF"
 }

@@ -61,7 +61,7 @@ Everything runs on your device. Files are never uploaded anywhere.
 
 ### Windows
 
-Download **OpenToolPDF-Setup-x.y.z.exe** from the [latest release](https://github.com/bhavkushwaha/OpenToolPDF/releases/latest) and run it.
+Download **OpenToolPDF-Setup-x.y.z.exe** from the [latest release](https://github.com/OpenToolHub/OpenToolPDF/releases/latest) and run it.
 It installs for your Windows account only, so it never needs admin rights, and it updates itself quietly whenever a new version is released.
 
 > The installer isn't code signed yet, so Windows may show "Windows protected your PC". Click **More info → Run anyway**.
@@ -70,7 +70,7 @@ It installs for your Windows account only, so it never needs admin rights, and i
 
 ### macOS
 
-1. Download the file for your Mac from the [latest release](https://github.com/bhavkushwaha/OpenToolPDF/releases/latest):
+1. Download the file for your Mac from the [latest release](https://github.com/OpenToolHub/OpenToolPDF/releases/latest):
    - **OpenToolPDF-x.y.z-mac-arm64.dmg** for Apple silicon (M1 and newer).
    - **OpenToolPDF-x.y.z-mac-x64.dmg** for Intel Macs.
 
@@ -88,7 +88,7 @@ The Mac app checks for new versions and shows a **Download** button when one is 
 
 ### Linux
 
-Two packages are on the [latest release](https://github.com/bhavkushwaha/OpenToolPDF/releases/latest), both for 64-bit Intel and AMD PCs (x86_64):
+Two packages are on the [latest release](https://github.com/OpenToolHub/OpenToolPDF/releases/latest), both for 64-bit Intel and AMD PCs (x86_64):
 
 **Ubuntu, Debian, Linux Mint, Pop!_OS and other Debian-based systems: the .deb**
 

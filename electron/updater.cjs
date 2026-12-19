@@ -15,7 +15,7 @@
 const { app, ipcMain, net, shell } = require('electron');
 
 const SIX_HOURS = 6 * 60 * 60 * 1000;
-const REPO = 'bhavkushwaha/OpenToolPDF';
+const REPO = 'OpenToolHub/OpenToolPDF';
 const RELEASES_PAGE = `https://github.com/${REPO}/releases/latest`;
 
 const selfUpdating = process.platform === 'win32' || (process.platform === 'linux' && !!process.env.APPIMAGE);
